@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ====== Carcasa de la Pokédex ====== -->
+  <div class="pokedex">
+
+    <header class="pokedex__top">
+      <div class="luces">
+        <span class="luz luz--azul"></span>
+        <span class="luz luz--roja"></span>
+        <span class="luz luz--amarilla"></span>
+        <span class="luz luz--verde"></span>
+      </div>
+      <h1 class="titulo">Pokédex</h1>
+      <button id="btnTema" class="btn-tema" title="Cambiar tema">🌙</button>
+    </header>
+
+    <!-- ====== Panel de filtros ====== -->
+    <section class="filtros">
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="ej. char">
+      </div>
+
+      <div class="campo">
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="">Todos</option>
+          <option value="Normal">Normal</option>
+          <option value="Fire">Fire</option>
+          <option value="Water">Water</option>
+          <option value="Grass">Grass</option>
+          <option value="Electric">Electric</option>
+          <option value="Ice">Ice</option>
+          <option value="Poison">Poison</option>
+          <option value="Flying">Flying</option>
+          <option value="Psychic">Psychic</option>
+          <option value="Ghost">Ghost</option>
+          <option value="Rock">Rock</option>
+          <option value="Dark">Dark</option>
+          <option value="Fairy">Fairy</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="generacion">Generación</label>
+        <select id="generacion">
+          <option value="">Todas</option>
+          <option value="1">1ª</option>
+          <option value="2">2ª</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="legendario">Legendario</label>
+        <select id="legendario">
+          <option value="">Todos</option>
+          <option value="1">Solo legendarios</option>
+          <option value="0">No legendarios</option>
+        </select>
+      </div>
+
+      <button id="btnBuscar" class="btn-buscar">Buscar</button>
+    </section>
+
+    <!-- ====== Acciones extra (modo avanzado) ====== -->
+    <section class="acciones">
+      <button id="btnAlta" class="btn-secundario">➕ Añadir Pokémon</button>
+      <button id="btnDescargar" class="btn-secundario">⬇ Descargar catálogo (JSON)</button>
+    </section>
+
+    <!-- ====== Pantalla de resultados ====== -->
+    <main id="resultados" class="resultados">
+      <p class="aviso">Pulsa <strong>Buscar</strong> para mostrar Pokémon.</p>
+    </main>
+
+  </div>
+
+  <!-- ====== Modal: alta de Pokémon ====== -->
+  <div id="modalAlta" class="modal oculto">
+    <div class="modal__caja">
+      <h2>Añadir Pokémon</h2>
+      <div class="campo"><label>Nº Pokédex (id)</label><input type="number" id="f_id"></div>
+      <div class="campo"><label>Nombre</label><input type="text" id="f_name"></div>
+      <div class="campo"><label>Tipo principal</label><input type="text" id="f_type1" placeholder="Fire"></div>
+      <div class="campo"><label>Tipo secundario (opcional)</label><input type="text" id="f_type2"></div>
+      <div class="campo"><label>Generación</label><input type="number" id="f_gen" value="1"></div>
+      <div class="campo">
+        <label>¿Legendario?</label>
+        <select id="f_leg"><option value="0">No</option><option value="1">Sí</option></select>
+      </div>
+      <div class="modal__botones">
+        <button id="btnGuardar" class="btn-buscar">Guardar</button>
+        <button id="btnCerrarAlta" class="btn-secundario">Cancelar</button>
+      </div>
+      <p id="altaMsg" class="alta-msg"></p>
+    </div>
+  </div>
+
+  <!-- ====== Modal: detalle (PokeAPI) ====== -->
+  <div id="modalDetalle" class="modal oculto">
+    <div class="modal__caja" id="detalleContenido">
+      <!-- se rellena por JS -->
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

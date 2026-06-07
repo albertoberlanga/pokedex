@@ -1,0 +1,254 @@
+/* ============================================================
+   Pokédex Web — estilos.css
+   Estética: carcasa de Pokédex roja con pantalla y colores por tipo
+   ============================================================ */
+
+:root {
+  --rojo-pokedex: #d7263d;
+  --rojo-oscuro: #9c1a2c;
+  --pantalla: #e8f0e3;
+  --texto: #1a1a1a;
+  --tarjeta: #ffffff;
+  --borde: #cfd8c5;
+  --sombra: rgba(0, 0, 0, 0.18);
+}
+
+/* Modo oscuro */
+body.oscuro {
+  --rojo-pokedex: #7a1424;
+  --rojo-oscuro: #530c18;
+  --pantalla: #1b2230;
+  --texto: #eef2f7;
+  --tarjeta: #283447;
+  --borde: #3a475e;
+  --sombra: rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Rubik', system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255,255,255,0.06), transparent 40%),
+    #2b2b2b;
+  color: var(--texto);
+  min-height: 100vh;
+  padding: 24px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ---- Carcasa ---- */
+.pokedex {
+  width: 100%;
+  max-width: 980px;
+  background: linear-gradient(160deg, var(--rojo-pokedex), var(--rojo-oscuro));
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 2px 0 rgba(255,255,255,0.2);
+  border: 4px solid rgba(0,0,0,0.25);
+}
+
+/* ---- Cabecera con luces ---- */
+.pokedex__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.luces { display: flex; gap: 10px; }
+.luz {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.6);
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.4);
+}
+.luz--azul { background: #3aa0ff; box-shadow: 0 0 12px #3aa0ff; }
+.luz--roja { background: #ff5252; }
+.luz--amarilla { background: #ffd93b; }
+.luz--verde { background: #5dd55d; }
+
+.titulo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.3rem;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.35);
+  flex: 1;
+}
+.btn-tema {
+  background: rgba(255,255,255,0.18);
+  border: none; border-radius: 50%;
+  width: 42px; height: 42px;
+  font-size: 1.2rem; cursor: pointer;
+  transition: transform .2s;
+}
+.btn-tema:hover { transform: rotate(20deg) scale(1.1); }
+
+/* ---- Filtros ---- */
+.filtros {
+  background: var(--pantalla);
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  align-items: end;
+  border: 3px solid rgba(0,0,0,0.2);
+}
+.campo { display: flex; flex-direction: column; gap: 5px; }
+.campo label { font-size: .8rem; font-weight: 600; color: var(--texto); }
+.campo input, .campo select {
+  padding: 9px 10px;
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  font-size: .95rem;
+  background: var(--tarjeta);
+  color: var(--texto);
+}
+.campo input:focus, .campo select:focus {
+  outline: none; border-color: var(--rojo-pokedex);
+}
+
+.btn-buscar {
+  padding: 11px 18px;
+  background: var(--rojo-pokedex);
+  color: #fff; border: none; border-radius: 9px;
+  font-weight: 700; font-size: 1rem; cursor: pointer;
+  transition: filter .2s, transform .1s;
+  height: fit-content;
+}
+.btn-buscar:hover { filter: brightness(1.1); }
+.btn-buscar:active { transform: scale(.97); }
+.btn-buscar:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ---- Acciones extra ---- */
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 2px; }
+.btn-secundario {
+  padding: 9px 14px;
+  background: rgba(255,255,255,0.9);
+  color: #222; border: none; border-radius: 9px;
+  font-weight: 600; cursor: pointer; font-size: .9rem;
+  transition: transform .1s, filter .2s;
+}
+body.oscuro .btn-secundario { background: rgba(255,255,255,0.85); }
+.btn-secundario:hover { filter: brightness(1.05); transform: translateY(-1px); }
+
+/* ---- Resultados ---- */
+.resultados {
+  background: var(--pantalla);
+  border-radius: 14px;
+  padding: 18px;
+  min-height: 180px;
+  border: 3px solid rgba(0,0,0,0.2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+.aviso, .cargando, .error-msg, .vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px 10px;
+  font-size: 1rem;
+  color: var(--texto);
+}
+.error-msg { color: #c0392b; font-weight: 600; }
+.cargando { font-weight: 600; }
+
+/* ---- Tarjeta de Pokémon ---- */
+.carta {
+  background: var(--tarjeta);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  border: 3px solid var(--color-tipo, var(--borde));
+  box-shadow: 0 6px 14px var(--sombra);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: aparecer .4s ease both;
+}
+.carta::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--color-tipo, transparent);
+  opacity: .12;
+  z-index: 0;
+}
+.carta > * { position: relative; z-index: 1; }
+.carta:hover { transform: translateY(-5px); box-shadow: 0 12px 22px var(--sombra); }
+.carta img { width: 110px; height: 110px; image-rendering: pixelated; }
+
+.carta__id { font-family: 'Press Start 2P', monospace; font-size: .65rem; color: #888; }
+.carta__nombre { font-size: 1.15rem; font-weight: 700; margin: 4px 0; text-transform: capitalize; }
+.tipos { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+.tipo-badge {
+  font-size: .72rem; font-weight: 700; color: #fff;
+  padding: 3px 10px; border-radius: 20px; text-transform: uppercase;
+  background: var(--badge, #777);
+}
+.carta__gen { font-size: .82rem; color: var(--texto); opacity: .8; }
+
+/* Legendarios: borde dorado + brillo */
+.carta--legendario {
+  border-color: #f5c518 !important;
+  box-shadow: 0 0 18px rgba(245,197,24,0.7);
+}
+.carta--legendario::after {
+  content: "★ Legendario";
+  position: absolute; top: 8px; right: -34px;
+  background: #f5c518; color: #4a3a00;
+  font-size: .6rem; font-weight: 700;
+  padding: 3px 38px; transform: rotate(45deg);
+  z-index: 2;
+}
+
+/* ---- Modales ---- */
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 50;
+}
+.modal.oculto { display: none; }
+.modal__caja {
+  background: var(--tarjeta);
+  color: var(--texto);
+  border-radius: 16px;
+  padding: 22px;
+  width: 100%; max-width: 380px;
+  max-height: 90vh; overflow-y: auto;
+  animation: aparecer .3s ease both;
+}
+.modal__caja h2 { margin-bottom: 14px; }
+.modal__caja .campo { margin-bottom: 10px; }
+.modal__botones { display: flex; gap: 10px; margin-top: 14px; }
+.alta-msg { margin-top: 10px; font-size: .9rem; font-weight: 600; }
+.detalle-stats { text-align: left; margin-top: 10px; line-height: 1.6; }
+
+/* ---- Colores por tipo (badges) ---- */
+.t-normal   { --badge: #a8a77a; }
+.t-fire     { --badge: #ee8130; }
+.t-water    { --badge: #6390f0; }
+.t-grass    { --badge: #7ac74c; }
+.t-electric { --badge: #f7d02c; }
+.t-ice      { --badge: #96d9d6; }
+.t-poison   { --badge: #a33ea1; }
+.t-flying   { --badge: #a98ff3; }
+.t-psychic  { --badge: #f95587; }
+.t-ghost    { --badge: #735797; }
+.t-rock     { --badge: #b6a136; }
+.t-dark     { --badge: #705746; }
+.t-fairy    { --badge: #d685ad; }
+
+/* ---- Animaciones ---- */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 500px) {
+  .titulo { font-size: .95rem; }
+  .resultados { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .carta img { width: 90px; height: 90px; }
+}
